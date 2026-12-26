@@ -1,0 +1,1 @@
+docker run -it --name volume -v "/Users/tatarbest/Downloads/exercises-docker-basics-main/1_09/service.log:/usr/src/app/text.log" devopsdockeruh/simple-web-service
