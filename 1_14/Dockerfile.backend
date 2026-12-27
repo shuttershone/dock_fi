@@ -1,1 +1,20 @@
 # use here COPY 1_13 .
+FROM golang
+
+WORKDIR /app
+
+COPY 1_13 .
+
+ENV PATH="$PATH:/usr/local/go/bin"
+
+ENV PATH="$PATH:$(go env GOPATH)/bin"
+
+COPY . .
+
+RUN go build
+
+EXPOSE 8080
+
+ENV REQUEST_ORIGIN="http://localhost:5001"
+
+CMD ["./server"]
